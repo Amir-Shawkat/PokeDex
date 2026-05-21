@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-shake: shake 0.5s ease-in-out infinite;
+  --animate-slide-up: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fade-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.8);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px) rotate(-3deg); }
+  75% { transform: translateX(4px) rotate(3deg); }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Custom Styles */
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+}
+
+.dark .glass-card {
+  background: rgba(30, 41, 59, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Pokemon Type Background Gradients */
+.bg-type-normal { background: linear-gradient(135deg, #a8a87820 0%, #a8a87850 100%); }
+.bg-type-fire { background: linear-gradient(135deg, #f0803020 0%, #f0803050 100%); }
+.bg-type-water { background: linear-gradient(135deg, #6890f020 0%, #6890f050 100%); }
+.bg-type-grass { background: linear-gradient(135deg, #78c85020 0%, #78c85050 100%); }
+.bg-type-electric { background: linear-gradient(135deg, #f8d03020 0%, #f8d03050 100%); }
+.bg-type-ice { background: linear-gradient(135deg, #98d8d820 0%, #98d8d850 100%); }
+.bg-type-fighting { background: linear-gradient(135deg, #c0302820 0%, #c0302850 100%); }
+.bg-type-poison { background: linear-gradient(135deg, #a040a020 0%, #a040a050 100%); }
+.bg-type-ground { background: linear-gradient(135deg, #e0c06820 0%, #e0c06850 100%); }
+.bg-type-flying { background: linear-gradient(135deg, #a890f020 0%, #a890f050 100%); }
+.bg-type-psychic { background: linear-gradient(135deg, #f8588820 0%, #f8588850 100%); }
+.bg-type-bug { background: linear-gradient(135deg, #a8b82020 0%, #a8b82050 100%); }
+.bg-type-rock { background: linear-gradient(135deg, #b8a03820 0%, #b8a03850 100%); }
+.bg-type-ghost { background: linear-gradient(135deg, #70589820 0%, #70589850 100%); }
+.bg-type-dragon { background: linear-gradient(135deg, #7038f820 0%, #7038f850 100%); }
+.bg-type-dark { background: linear-gradient(135deg, #70584820 0%, #70584850 100%); }
+.bg-type-steel { background: linear-gradient(135deg, #b8b8d020 0%, #b8b8d050 100%); }
+.bg-type-fairy { background: linear-gradient(135deg, #ee99ac20 0%, #ee99ac50 100%); }
+
+/* Pokemon Type Badge Colors (Solid) */
+.badge-normal { background-color: #a8a878; color: #ffffff; }
+.badge-fire { background-color: #f08030; color: #ffffff; }
+.badge-water { background-color: #6890f0; color: #ffffff; }
+.badge-grass { background-color: #78c850; color: #ffffff; }
+.badge-electric { background-color: #f8d030; color: #111827; }
+.badge-ice { background-color: #98d8d8; color: #111827; }
+.badge-fighting { background-color: #c03028; color: #ffffff; }
+.badge-poison { background-color: #a040a0; color: #ffffff; }
+.badge-ground { background-color: #e0c068; color: #111827; }
+.badge-flying { background-color: #a890f0; color: #ffffff; }
+.badge-psychic { background-color: #f85888; color: #ffffff; }
+.badge-bug { background-color: #a8b820; color: #ffffff; }
+.badge-rock { background-color: #b8a038; color: #ffffff; }
+.badge-ghost { background-color: #705898; color: #ffffff; }
+.badge-dragon { background-color: #7038f8; color: #ffffff; }
+.badge-dark { background-color: #705848; color: #ffffff; }
+.badge-steel { background-color: #b8b8d0; color: #111827; }
+.badge-fairy { background-color: #ee99ac; color: #ffffff; }
